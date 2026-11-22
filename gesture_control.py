@@ -1,4 +1,5 @@
 
+import pyautogui
 import cv2
 import mediapipe as mp
 import time
@@ -64,6 +65,7 @@ with HandLandmarker.create_from_options(options) as landmarker:
                 gesture = "Previous Slide"
 
         current_time = time.monotonic()
+
         time_remaining = max(
             0,
             cooldown - (current_time - last_gesture_time)
@@ -85,6 +87,13 @@ with HandLandmarker.create_from_options(options) as landmarker:
             gesture_ready = False
 
             print("Gesture recognized:", gesture)
+
+            # Control the presentation
+            if gesture == "Next Slide":
+                pyautogui.press("right")
+
+            elif gesture == "Previous Slide":
+                pyautogui.press("left")
 
         # Display detected gesture
         cv2.putText(
@@ -138,5 +147,6 @@ with HandLandmarker.create_from_options(options) as landmarker:
 
 cap.release()
 cv2.destroyAllWindows()
+
 
 
